@@ -13,3 +13,14 @@
 | 2 | Boş yığın ve kuyruk | Kayıt eklemeden `2` ile Pop ve `6` ile Dequeue yapıldı. | Program boş yapı uyarısı verir ve menüye döner. | `Yigin bos.` ve `Kuyruk bos.` mesajları görüldü. | Geçti |
 | 2 | Yığın sırası (LIFO) | Önce `Kitap eklendi`, sonra `Duyuru eklendi` kaydı eklendi. Peek, Pop ve tekrar Peek yapıldı. | Son kayıt önce gösterilir ve çıkarılır. Sonraki Peek ilk kaydı gösterir. | `Duyuru eklendi` gösterildi ve çıkarıldı. Ardından `Kitap eklendi` üstte göründü. | Geçti |
 | 2 | Kuyruk sırası (FIFO) | Önce Ada Yilmaz, sonra Efe Kaya eklendi. Listeleme ve iki kez Dequeue yapıldı. | İlk eklenen öğrenci önce çıkar. | Listede önce Ada, sonra Efe göründü. Çıkarma sırası da Ada, ardından Efe oldu. | Geçti |
+**Test edilen sürüm:** Komşuluk matrisi ve bina seçimi eklenmiş ortak sürüm.
+
+| Test | Uygulanan adım | Beklenen sonuç | Gerçekleşen sonuç | Durum |
+| --- | --- | --- | --- | --- |
+| Komşuluk matrisi | Ana menüden `4`, Modül 4 alt menüsünden `1` seçildi. | Yedi bina için 7×7 mesafe tablosu görüntülenir. Çift yönlü yolların iki hücresinde de aynı mesafe yer alır. | 7×7 matris görüntülendi. Giriş–Öğrenci İşleri mesafesi iki yönde de `50 m` olarak gösterildi. | Geçti |
+| BFS | Modül 4’te `2` seçildi. Başlangıç binası olarak `0` (Giriş) girildi. | Giriş’ten başlanır. Önce doğrudan komşular, sonra diğer erişilebilir binalar gezilir. | Giriş → Öğrenci İşleri → Yemekhane → Kafe → Amfi → Spor Salonu → Kütüphane sırası görüldü. | Geçti |
+| DFS | Modül 4’te `3` seçildi. Başlangıç binası olarak `0` girildi. | Gezinme Giriş’ten başlar. Bir dalda ilerlenir ve erişilebilir her bina bir kez gösterilir. | Giriş → Öğrenci İşleri → Yemekhane → Spor Salonu → Kütüphane → Kafe → Amfi sırası görüldü. | Geçti |
+| Dijkstra | Modül 4’te `4` seçildi. Başlangıç `0` (Giriş), hedef `6` (Kütüphane) girildi. | En kısa rota Giriş → Yemekhane → Kütüphane ve toplam mesafe `110 m` olur. | Beklenen rota ve `110 m` mesafe ekranda gösterildi. | Geçti |
+| Geçersiz bina numarası | Dijkstra’da başlangıç olarak `9` girildi. | Program uyarı verir ve başlangıç numarasını yeniden ister. | `Gecersiz bina numarasi` uyarısı geldi ve yeniden giriş istendi. | Geçti |
+| Ana menüye dönüş ve tekrar açma | Modül 4 alt menüsünde `0` seçildi. Ana menüden tekrar `4`, ardından `1` seçildi. | Ana menüye dönülür. Modül yeniden açıldığında aynı matris görüntülenir. | Ana menüye dönüldü ve ikinci açılışta aynı 7×7 matris görüldü. | Geçti |
+**Testi yapan:** Ali Çınar Çetin
